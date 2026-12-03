@@ -50,25 +50,64 @@ reemplazarla. Ver [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
 ## Qué hay en este repositorio
 
-Este repositorio contiene **solo el código y los recursos propios** de Gimbal Control. La app
-original es de Baseus y su código no se publica aquí; el APK de la release ya incluye todo.
+El repositorio contiene el código propio de Gimbal Control y los **cambios** sobre la app
+original en forma de parche. El código de Baseus no se publica aquí: el script lo toma del APK
+original, que cada uno descarga por su cuenta (ver *Compilar*).
 
 | Carpeta | Contenido |
 |---|---|
 | `src/com/baseus/gimbalcontrol/GcUpdater.java` | Actualizador desde las releases de GitHub |
 | `src/com/baseus/gimbalcontrol/mirror/` | Espejado (`GcMirror*`, `GcProto`), asistentes del visor (`GcAssist`) y posiciones del gimbal (`GcPositions`) |
-| `res/` | Iconos y fondos nuevos (`gc_*`) |
-| `tools/build-module.ps1` | Compila el módulo Java a smali para integrarlo en la app |
+| `patches/gimbalcontrol.patch` | Todos los cambios sobre la app original: diseños, iconos, textos, manifest y smali |
+| `res/` | Iconos y fondos nuevos (`gc_*`), también incluidos en el parche |
+| `build.ps1` | Compilación completa a partir del APK original |
+| `tools/build-module.ps1` | Compila el módulo Java a smali |
 | `tools/render-icons.ps1` | Genera los iconos PNG a partir de Material Symbols |
 | `docs/` | Documentación |
 
-### Cómo se integra
+## Compilar
 
-El módulo es Java 8 sin dependencias, compilado contra `android.jar` (API 33) y convertido a
-`.dex` con `d8 --min-api 31`. `tools/build-module.ps1` deja el smali en `out\smali`, listo para
-copiarlo en `smali_classes2/com/baseus/gimbalcontrol/` de la app descompilada con Apktool. La app
-llama a `GcMirror.install()` desde `Application.onCreate()`; a partir de ahí los visores reciben
-los iconos de espejado, asistentes y posiciones por identificador (`gc_mirror_btn`,
+### 1. El APK original
+
+Hace falta **BaseusControl 1.3.1** (`com.dy.baseus`, versionCode 20211015), la última versión
+que publicó Baseus. Ya no está en Google Play, pero se conserva en APKPure:
+
+**[BaseusControl 1.3.1 en APKPure](https://apkpure.com/baseuscontrol/com.dy.baseus/download/1.3.1)**
+
+`build.ps1` comprueba que el APK sea el original antes de tocarlo: certificado de Baseus
+(SHA-1 `a5d5b2d6d471df6a0c5675b505d888dd7dbfcce3`) y las huellas SHA-256 de `classes.dex`,
+`classes2.dex` y `resources.arsc`. Si no coinciden, se detiene sin compilar nada.
+
+### 2. Requisitos
+
+- JDK 17 o superior;
+- *build-tools* del SDK de Android (`zipalign`, `apksigner`, `d8`);
+- el `android.jar` de la plataforma 33;
+- [Apktool](https://apktool.org) 3.x (`apktool.jar`);
+- Git (para aplicar el parche).
+
+### 3. Compilar
+
+```powershell
+.\build.ps1 -Apk <BaseusControl 1.3.1.apk> -Jdk <carpeta del JDK> -BuildTools <carpeta de build-tools> `
+            -AndroidJar <ruta a android.jar> -Apktool <ruta a apktool.jar> -Git <ruta a git.exe>
+```
+
+El APK queda en `build\GimbalControl.apk`. Su contenido es idéntico al de la release; solo
+cambia la firma.
+
+La clave de firma vive en `keystore\`. Si no existe, `build.ps1` la crea con una contraseña
+aleatoria. **Esa carpeta no se sube nunca al repositorio** (está en `.gitignore`). Un APK
+firmado con otra clave no se instala encima del de las releases: desinstala antes la versión
+anterior.
+
+### Cómo funciona
+
+`build.ps1` descompila el APK original con Apktool, aplica `patches/gimbalcontrol.patch` con
+`git apply`, compila el módulo Java (Java 8 contra `android.jar` API 33, `d8 --min-api 31`), lo
+copia en `smali_classes2/com/baseus/gimbalcontrol/`, recompila, alinea y firma. La app llama a
+`GcMirror.install()` desde `Application.onCreate()`; a partir de ahí los visores reciben los
+iconos de espejado, asistentes y posiciones por identificador (`gc_mirror_btn`,
 `gc_assist_btn`, `gc_pos_btn`). Los comandos de posiciones se envían por las clases de Bluetooth
 de la app mediante reflexión.
 

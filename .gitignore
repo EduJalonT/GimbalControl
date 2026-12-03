@@ -1,5 +1,6 @@
 # Compilación
 out/
+build/
 *.class
 *.dex
 

@@ -12,7 +12,11 @@ bienvenidas.
 ## Código
 
 - Java 8 contra `android.jar` de la API 33; la versión mínima de Android es 12 (API 31).
-- Sin dependencias: compila con `tools/build-module.ps1`.
+- Sin dependencias: compila con `build.ps1` (ver el README).
+- Los cambios sobre la app original van en `patches/gimbalcontrol.patch`. Para regenerarlo,
+  compara con `git diff --no-index --binary` una descompilación limpia del APK original con la
+  tuya, sin la carpeta `smali_classes2/com/baseus/gimbalcontrol` (eso es el módulo de `src/`).
+  Conserva los finales de línea CRLF de Apktool para que el parche solo lleve las líneas cambiadas.
 - Textos de la interfaz en español, con tildes y signos de apertura.
 - Diseño Material 3 Expressive: iconos Material Symbols Rounded; inactivo en contorno blanco,
   activo en contenedor amarillo `#FFF000` con el icono `#1E1C00`.
@@ -22,7 +26,7 @@ bienvenidas.
 
 - La clave de firma (`*.keystore`, `*.jks`) y su contraseña.
 - Contraseñas, claves de API o tokens.
-- Código o recursos de la app original de Baseus.
+- Código o recursos de la app original de Baseus, ni el APK original (solo el parche).
 - Capturas con fotos o vídeos personales.
 
 ## Pull requests
