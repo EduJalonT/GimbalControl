@@ -1,0 +1,20 @@
+# Compilación
+out/
+*.class
+*.dex
+
+# Clave de firma y su contraseña: nunca se suben
+keystore/
+*.jks
+*.keystore
+keystore-password.txt
+
+# App original descompilada (no se publica)
+smali_out/
+java_out/
+*.apk
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
