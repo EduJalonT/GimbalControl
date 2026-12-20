@@ -67,11 +67,18 @@ if ($LASTEXITCODE) { throw 'Apktool no pudo descompilar el APK.' }
 
 # 3. Aplicar los cambios de Gimbal Control
 Step 'Aplicando patches\gimbalcontrol.patch'
+# Dentro de un clon, git apply tomaría las rutas desde la raíz del repositorio y omitiría los
+# cambios sin avisar. GIT_CEILING_DIRECTORIES evita que encuentre ese repositorio.
+$oldCeiling = $env:GIT_CEILING_DIRECTORIES
+$env:GIT_CEILING_DIRECTORIES = $work -replace '\\', '/'
 Push-Location $decoded
 try {
     & $Git -c core.autocrlf=false apply -p2 --binary --whitespace=nowarn (Join-Path $root 'patches\gimbalcontrol.patch')
     if ($LASTEXITCODE) { throw 'El parche no se pudo aplicar.' }
-} finally { Pop-Location }
+} finally { Pop-Location; $env:GIT_CEILING_DIRECTORIES = $oldCeiling }
+if (-not (Select-String -Quiet -SimpleMatch -Path (Join-Path $decoded 'AndroidManifest.xml') -Pattern 'package="com.baseus.gimbalcontrol"')) {
+    throw 'El parche no tuvo efecto sobre la app descompilada.'
+}
 
 # 4. Módulo Java propio
 Step 'Compilando el módulo Java'

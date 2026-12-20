@@ -1,6 +1,6 @@
 # Problemas conocidos
 
-Lo que se ha probado y lo que todavía no, para la versión 2.1.
+Lo que se ha probado y lo que todavía no, para la versión 2.2.
 
 ## Probado
 
@@ -8,13 +8,15 @@ Lo que se ha probado y lo que todavía no, para la versión 2.1.
   amarillo, aviso de Bluetooth centrado, ventana de búsqueda de Bluetooth.
 - Diseño en tamaño de tablet (simulando una Galaxy Tab S6 Lite en el mismo teléfono).
 - Galería, pantalla **Más** y traducción al español.
+- Con la 2.2 instalada, una app de banco que antes no dejaba entrar volvió a funcionar. Cada banco
+  usa sus propios controles. Si el tuyo sigue bloqueando, revisa si tienes instalada la app
+  original de Baseus, que todavía declara el servicio de accesibilidad.
 
 ## Sin probar todavía
 
 - **Espejado real entre dos dispositivos.** Se probó la interfaz en el teléfono, pero no una
   sesión completa con la tablet (latencia, calidad y control táctil).
-- **Actualizador.** Esta es la primera release; la actualización desde la app se probará con la
-  siguiente.
+- **Actualizador.** Falta confirmar el paso de una versión a otra desde la propia app.
 - **Posiciones del gimbal.** Usan los comandos de puntos del timelapse en movimiento. Falta
   confirmar con el gimbal conectado que el recorrido funciona fuera del modo timelapse y que la
   duración se interpreta en segundos.

@@ -1,5 +1,5 @@
 diff --git a/a/AndroidManifest.xml b/b/AndroidManifest.xml
-index f507f05..df92acf 100644
+index f507f05..787c82c 100644
 --- a/a/AndroidManifest.xml
 +++ b/b/AndroidManifest.xml
 @@ -1,20 +1,25 @@
@@ -32,7 +32,7 @@ index f507f05..df92acf 100644
      <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
      <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
      <uses-permission android:maxSdkVersion="28" android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-@@ -23,49 +28,38 @@
+@@ -23,49 +28,25 @@
      <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
      <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
      <uses-permission android:name="android.permission.VIBRATE"/>
@@ -75,32 +75,29 @@ index f507f05..df92acf 100644
 -        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:launchMode="singleTask" android:name="cap.pilot.set.longan.SetActivity" android:screenOrientation="sensor" android:theme="@android:style/Theme.Light.NoTitleBar.Fullscreen"/>
 -        <service android:enabled="true" android:exported="true" android:foregroundServiceType="mediaProjection" android:name="cap.publics.service.ScreenRecorderService"/>
 -        <service android:name="cap.publics.service.MyAccessibilityService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+-            <intent-filter>
+-                <action android:name="android.accessibilityservice.AccessibilityService"/>
+-            </intent-filter>
+-            <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility"/>
+-        </service>
+-        <activity android:exported="true" android:name="cap.publics.CAPUI.ScreenShotActivity" android:screenOrientation="landscape" android:theme="@android:style/Theme.Dialog">
+-            <intent-filter>
+-                <action android:name="androidyuan.shotter"/>
+-                <category android:name="android.intent.category.DEFAULT"/>
+-            </intent-filter>
+-        </activity>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:launchMode="singleTop" android:name="com.zy.player.VideoPlayerActivity" android:screenOrientation="portrait"/>
+-    </application>
 +        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize" android:exported="false" android:launchMode="singleTask" android:name="cap.publics.bluetooth.BleDevicesActivity" android:theme="@style/AppThemeNomal"/>
 +        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize" android:exported="false" android:launchMode="singleTask" android:name="cap.phone.preview.CAPLPPreviewActivity" android:screenOrientation="landscape" android:theme="@style/AppThemeNomal"/>
 +        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize" android:exported="false" android:name="cap.playback.CAPPlaybackMainActivity" android:screenOrientation="sensor" android:theme="@style/AppThemeNomal"/>
 +        <activity android:configChanges="keyboard" android:exported="false" android:name="cap.playback.preview.CAPPlaybackPreviewActivity" android:screenOrientation="sensor" android:theme="@style/AppThemeNomal"/>
 +        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize" android:exported="false" android:launchMode="singleTask" android:name="cap.pilot.set.longan.SetActivity" android:screenOrientation="sensor" android:theme="@android:style/Theme.Light.NoTitleBar.Fullscreen"/>
-+        <service android:enabled="true" android:exported="false" android:foregroundServiceType="mediaProjection" android:name="cap.publics.service.ScreenRecorderService"/>
-+        <service android:exported="true" android:name="cap.publics.service.MyAccessibilityService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-             <intent-filter>
-                 <action android:name="android.accessibilityservice.AccessibilityService"/>
-             </intent-filter>
-             <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility"/>
-         </service>
--        <activity android:exported="true" android:name="cap.publics.CAPUI.ScreenShotActivity" android:screenOrientation="landscape" android:theme="@android:style/Theme.Dialog">
-+        <activity android:exported="false" android:name="cap.publics.CAPUI.ScreenShotActivity" android:screenOrientation="landscape" android:theme="@android:style/Theme.Dialog">
-             <intent-filter>
-                 <action android:name="androidyuan.shotter"/>
-                 <category android:name="android.intent.category.DEFAULT"/>
-             </intent-filter>
-         </activity>
--        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:launchMode="singleTop" android:name="com.zy.player.VideoPlayerActivity" android:screenOrientation="portrait"/>
--    </application>
 +        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.zy.player.VideoPlayerActivity" android:screenOrientation="portrait"/>
 +    <activity android:name="com.baseus.gimbalcontrol.mirror.GcMirrorPermissionActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"/><activity android:name="com.baseus.gimbalcontrol.mirror.GcMirrorViewerActivity" android:exported="false" android:label="Espejado" android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/><service android:name="com.baseus.gimbalcontrol.mirror.GcMirrorService" android:exported="false" android:foregroundServiceType="mediaProjection"/><receiver android:name="com.baseus.gimbalcontrol.mirror.GcMirrorStopReceiver" android:exported="false"/></application>
  </manifest>
 diff --git a/a/apktool.yml b/b/apktool.yml
-index 81ebac7..62f67d6 100644
+index 81ebac7..6fe52ce 100644
 --- a/a/apktool.yml
 +++ b/b/apktool.yml
 @@ -4,11 +4,11 @@ usesFramework:
@@ -114,8 +111,8 @@ index 81ebac7..62f67d6 100644
  versionInfo:
 -  versionCode: 20211015
 -  versionName: 1.3.1
-+  versionCode: 210
-+  versionName: '2.1'
++  versionCode: 220
++  versionName: '2.2'
  resourcesInfo:
    packageId: 127
  doNotCompress:
@@ -31265,6 +31262,21 @@ index f110b8b..21385a2 100644
          <cap.device.common.view.set.view.CAPStageViewCompat android:id="@id/longan_shotcuts_contect_ly" android:layout_width="match_parent" android:layout_height="match_parent" />
      </FrameLayout>
  </cap.phone.set.main.CAPLPCameraSetView>
+diff --git a/a/res/layout/lp_gimbal_other_set_view.xml b/b/res/layout/lp_gimbal_other_set_view.xml
+index 7ca7ed3..3736e59 100644
+--- a/a/res/layout/lp_gimbal_other_set_view.xml
++++ b/b/res/layout/lp_gimbal_other_set_view.xml
+@@ -8,8 +8,8 @@
+         <View android:background="@color/camera_divider" android:layout_width="match_parent" android:layout_height="1.0px" />
+         <TextView android:textSize="@dimen/txt_twelve" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tv_video_tutorial" android:background="@drawable/selector_fn_item" android:paddingLeft="@dimen/txt_ten" android:paddingRight="@dimen/fpv_top_mid_margin" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/longan_shotcuts_item_height" android:text="@string/gimbal_set_help" android:layout_centerVertical="true" />
+         <View android:background="@color/camera_divider" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1.0px" />
+-        <TextView android:textSize="@dimen/txt_twelve" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tv_background_face_track" android:background="@drawable/selector_fn_item" android:paddingLeft="@dimen/txt_ten" android:paddingRight="@dimen/fpv_top_mid_margin" android:layout_width="match_parent" android:layout_height="@dimen/longan_shotcuts_item_height" android:text="@string/gimbal_background_face_track" android:layout_centerVertical="true" />
+-        <View android:background="@color/camera_divider" android:layout_width="match_parent" android:layout_height="1.0px" />
++        <TextView android:textSize="@dimen/txt_twelve" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tv_background_face_track" android:background="@drawable/selector_fn_item" android:paddingLeft="@dimen/txt_ten" android:paddingRight="@dimen/fpv_top_mid_margin" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/longan_shotcuts_item_height" android:text="@string/gimbal_background_face_track" android:layout_centerVertical="true" />
++        <View android:background="@color/camera_divider" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1.0px" />
+         <RelativeLayout android:id="@id/rl_gimbal_version" android:background="@drawable/selector_fn_item" android:paddingRight="@dimen/fpv_top_mid_margin" android:layout_width="match_parent" android:layout_height="@dimen/longan_shotcuts_item_height">
+             <TextView android:textSize="@dimen/txt_twelve" android:layout_height="@dimen/longan_shotcuts_item_height" android:text="@string/gimbal_version" android:layout_centerVertical="true" android:layout_marginStart="@dimen/dp_10_in_sw320dp" style="@style/GenCenterWrapTxt" />
+             <ImageView android:id="@id/iv_update_point" android:background="@drawable/shape_blue_point" android:visibility="gone" android:layout_width="5.0dp" android:layout_height="5.0dp" android:layout_margin="5.0dp" />
 diff --git a/a/res/layout/lp_gimbal_shotcuts_view.xml b/b/res/layout/lp_gimbal_shotcuts_view.xml
 index 3eea88d..668011b 100644
 --- a/a/res/layout/lp_gimbal_shotcuts_view.xml
@@ -31319,6 +31331,21 @@ index 24dfd07..1d52574 100644
      <View android:id="@id/weight_view" android:layout_weight="1.0" style="@style/longan_preview_quick_setting_interval" />
      <cap.device.common.view.CAPStateImageViewCompat android:id="@id/longan_fpv_setting" android:visibility="gone" android:src="@drawable/lp_quicksetting_setting" style="@style/longan_preview_quick_setting_item" />
      <cap.device.common.view.CAPStateImageViewCompat android:layout_gravity="center" android:id="@id/lp_camera_playback" android:padding="@dimen/dp_4_in_sw320dp" android:layout_width="31.0dp" android:layout_height="@dimen/longan_preview_quicksetting_item_width" android:src="@drawable/ic_leftbar_photo" />
+diff --git a/a/res/layout/other_settings_view.xml b/b/res/layout/other_settings_view.xml
+index f472805..f45c80f 100644
+--- a/a/res/layout/other_settings_view.xml
++++ b/b/res/layout/other_settings_view.xml
+@@ -11,8 +11,8 @@
+             </FrameLayout>
+             <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tv_init_sensor" android:background="@drawable/selector_fn_item" android:text="@string/gimbal_set_adjust_0" style="@style/settings_item" />
+             <View android:background="@color/white_20P" android:layout_width="match_parent" android:layout_height="1.0px" />
+-            <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tv_face_tracking" android:background="@drawable/selector_fn_item" android:text="@string/gimbal_background_face_track" style="@style/settings_item" />
+-            <View android:background="@color/white_20P" android:layout_width="match_parent" android:layout_height="1.0px" />
++            <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tv_face_tracking" android:visibility="gone" android:background="@drawable/selector_fn_item" android:text="@string/gimbal_background_face_track" style="@style/settings_item" />
++            <View android:background="@color/white_20P" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1.0px" />
+             <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tv_system_camera" android:background="@drawable/selector_fn_item" android:text="@string/open_system_camera" style="@style/settings_item" />
+             <View android:background="@color/white_20P" android:layout_width="match_parent" android:layout_height="1.0px" />
+             <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tv_old_camera" android:background="@drawable/selector_fn_item" android:text="@string/open_old_camera" style="@style/settings_item" />
 diff --git a/a/res/layout/right_camera_control_view.xml b/b/res/layout/right_camera_control_view.xml
 index 9fa9fc3..8fd6a65 100644
 --- a/a/res/layout/right_camera_control_view.xml

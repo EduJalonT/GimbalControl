@@ -5,10 +5,10 @@
 Baseus dejó de ofrecer la app de sus gimbals para smartphone y descatalogó estos modelos. Sin
 app no se puede usar el visor, los modos de seguimiento, el timelapse ni el control desde el
 teléfono, así que el gimbal se quedaba en un simple estabilizador. **Gimbal Control** recupera la
-app original, la adapta a los Android actuales y la rediseña con **Material 3 Expressive**, sin
-perder ninguna función del gimbal.
+app original, la adapta a los Android actuales y la rediseña con **Material 3 Expressive**. Solo
+se retiró un modo pensado para dos apps chinas (ver [Elementos retirados](#elementos-retirados)).
 
-> Versión **2.1**. Probada en un Galaxy A34 5G con **Android 17**. El diseño de tablet se ha
+> Versión **2.2**. Probada en un Galaxy A34 5G con **Android 17**. El diseño de tablet se ha
 > probado simulando la pantalla de una Galaxy Tab S6 Lite en el mismo teléfono. Consulta
 > [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md) antes de instalarla.
 >
@@ -38,6 +38,17 @@ perder ninguna función del gimbal.
 | Nivel del horizonte | Línea del horizonte real con los grados de inclinación. Se pone amarilla al estar nivelado (menos de 0,8°) |
 | Histograma | Luminosidad de la imagen, actualizada dos veces por segundo |
 | Alertas | Batería del teléfono (15 % y 5 %), batería del gimbal (baja y agotada) y almacenamiento (2 GB y 500 MB libres). Salen en el visor y, si estás espejando, en la tablet con un aviso sonoro |
+
+## Elementos retirados
+
+| Elemento | Desde | Motivo |
+|---|---|---|
+| Servicio de accesibilidad | 2.2 | Lo declaraba la app original para pulsar los botones de otras apps. Es un permiso que también usan los troyanos bancarios: el teléfono podía bloquear la instalación y algunas apps de banco no dejaban entrar |
+| Seguimiento en segundo plano para **Douyin** y **Kuaishou** | 2.2 | Era la única función que usaba ese servicio. Se quitó su opción de los ajustes del visor y su captura de pantalla |
+| Inicio de sesión y estadísticas | 2.1 | No hacen falta para usar el gimbal |
+
+El seguimiento dentro de la app, el espejado, las posiciones y los asistentes no usan accesibilidad
+y siguen igual. Compartir en Douyin y Kuaishou desde la galería también se mantiene.
 
 ## Instalar
 
